@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural-number domain with 0 < a excludes zero. Prime excludes m=0 and m=1. For m=2, every coprime base has order one and fails the evenness condition.",
+      "clause": "domain-prime-coprime",
+      "conclusion": "For each such pair of even order, the full lifted residue equality is required. The antecedents do not impose a bound on the base a.",
+      "definitions": "Nat.Coprime a m expresses gcd(a,m)=1. Nat.Prime on m entails m≥2, so the positive modulus in the source is already ensured.",
+      "dependencies": "The domain predicates are ordinary Mathlib natural-number predicates. Their only surrounding import in Target.lean is Mathlib.FieldTheory.Finite.Basic.",
+      "hypotheses": "The antecedents 0 < a, m.Prime and Nat.Coprime a m match positivity, primality and relative primality in p. 23, lines 1551–1552.",
+      "nonvacuity": "The recorded example a=3, m=7 at upstream lines 30–44 has coprime positive base and prime modulus, with order six, so a genuine admissible pair exists.",
+      "quantifiers": "The universal binders range over every pair of natural numbers a and m. The implications restrict exactly the positive coprime pairs with prime modulus mentioned in the conjecture.",
+      "scope_and_credit": "The hypotheses belong to Merca’s Conjecture 2, printed p. 23 (2011). Conjecture 1 has different hypotheses and a different sum and is a separate problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib permits order zero for elements without positive finite order. Here the prime and coprime hypotheses ensure finite order of a nonzero residue class, so the source always has d≥1.",
+      "clause": "multiplicative-order",
+      "conclusion": "Every occurrence of d in the source is represented uniformly by orderOf (a : ZMod m), including the parity test, upper index and right-hand multiplier.",
+      "definitions": "The source on p. 17, lines 1124–1128, defines the multiplicative order as the least positive exponent yielding congruence to one. In ZMod m the equality of powers to one is this congruence, and orderOf gives its multiplicative order.",
+      "dependencies": "The imported finite-field and modular arithmetic definitions provide ZMod, its multiplicative structure and orderOf. No separate project-defined order is assumed.",
+      "hypotheses": "Primality and relative primality make the residue class nonzero in a finite field. Consequently a positive finite multiplicative order exists for every admissible pair.",
+      "nonvacuity": "The fixed upstream example proves orderOf (3 : ZMod 7)=6, which is a positive even order. The order-one case a=1 is defined but fails the parity premise.",
+      "quantifiers": "For each universally quantified admissible a and m, the order is determined by that pair. The least positive exponent t defines an order without introducing any extra freely chosen parameter.",
+      "scope_and_credit": "This is the convention introduced by Merca in §3.2 before the conjecture. The Lean encoding agrees with the convention on the entire admissible domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is impossible for the admissible residue class. Odd orders, including order one and all admissible bases modulo two, do not satisfy the even-order premise. Order two is included.",
+      "clause": "even-order",
+      "conclusion": "Under this parity condition the equality is asserted for the complete cycle. The target does not assume a primitive root or require order m−1.",
+      "definitions": "Even is the standard parity predicate on natural numbers, so it expresses divisibility of the already defined order by two without changing the order convention.",
+      "dependencies": "The Even predicate operates on the Mathlib natural-number value of orderOf. There are no auxiliary axioms or extra premises in the frozen target.",
+      "hypotheses": "The parity antecedent is exactly the condition ord_m(a) is even in Conjecture 2, alongside the positive, prime and coprime conditions.",
+      "nonvacuity": "The source’s Example 8 on p. 20 gives the order-two case for m>2, and the archived a=3,m=7 example has order six, confirming scope beyond order two.",
+      "quantifiers": "The source requires evenness for the order of each pair a,m. Lean places Even (orderOf (a : ZMod m)) as an implication premise after the domain restrictions.",
+      "scope_and_credit": "The even-order condition is in the journal’s Conjecture 2. Example 8 treats a special case, while the fixed TrureTuring declaration covers every even order allowed by the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since m≥2, the divisor is positive and every term lies in the interval from zero through 2*m−1. The m=2 case is excluded by evenness, not a change to the definition.",
+      "clause": "lifted-remainder",
+      "conclusion": "The source p. 23 uses the remainder of the complete lifted expression, and the Lean subexpression (2 * a ^ i + m) % (2 * m) preserves its grouping and modulus.",
+      "definitions": "Page 2 defines the remainder as x−n floor(x/n) for positive divisor n. Nat.mod gives that least nonnegative remainder on natural numbers, and the bracketed dividend is 2*a^i+m with divisor 2*m.",
+      "dependencies": "Lean uses ordinary natural-number exponentiation, multiplication, addition and remainder. The target introduces no alternative remainder convention.",
+      "hypotheses": "The positive prime modulus m makes 2*m positive. The natural exponents and positive base ensure the dividend is nonnegative, within the source’s remainder convention.",
+      "nonvacuity": "Example 8 at p. 20 computes the two lifted terms m−2 and m+2 for the base m−1 with m>2. These are nonnegative residues modulo 2m and exemplify the same formula.",
+      "quantifiers": "For each index in the cycle of any admissible a,m, the summand is a natural number obtained from the same base and modulus. No additional choices of representatives occur.",
+      "scope_and_credit": "The lifted dividend is specified in Merca’s §3.2 round-function sequence (p. 17) and Conjecture 2 (p. 23). The formal arithmetic expression represents that exact summand.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the smallest admissible order d=2, the index set has exactly 1 and 2. There is no shift to an index interval starting at zero or ending at d−1.",
+      "clause": "complete-period",
+      "conclusion": "The source display on p. 23 starts at i=1 and ends at ord_m(a). The finite sum in Lean has both endpoints and evaluates each lifted remainder once.",
+      "definitions": "Finset.Icc 1 (orderOf (a : ZMod m)) is the closed natural-number interval. Its elements are precisely the integers i satisfying 1≤i≤d.",
+      "dependencies": "The BigOperators notation denotes a finite sum over Finset.Icc on naturals, using standard Mathlib interval and sum definitions with no added side conditions.",
+      "hypotheses": "The order is positive and even from the existing hypotheses. Thus the interval is nonempty and describes a full order cycle as specified in the source.",
+      "nonvacuity": "The recorded a=3,m=7 example has six indices in the interval, and the source’s base m−1 example with m>2 has two, both within the required cycle scope.",
+      "quantifiers": "For each admissible a,m, the summation index i runs over the natural numbers bounded inclusively by 1 and the order of a modulo m. The bound is determined by the same pair.",
+      "scope_and_credit": "The inclusive interval is the one printed in Merca’s Conjecture 2. The frozen Lean statement preserves the original period length as well as its starting index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive finite order assures that the mean associated to the equality is well-defined. Order two is included and prime two yields no even-order coprime base.",
+      "clause": "conjectured-identity",
+      "conclusion": "The Lean proposition asserts the equality itself, Σ from i=1 to d of the lifted remainders equals m*d, in the positive proof direction printed in Conjecture 2.",
+      "definitions": "Using d=orderOf (a : ZMod m), the left side sums the remainders of 2*a^i+m modulo 2*m for 1≤i≤d. The right side is ordinary natural multiplication m*d.",
+      "dependencies": "Unfolding the fixed upstream liftedSum in claim produces the frozen target verbatim apart from whitespace. The separate Solution.lean imports Target and the fixed theorem result : claim.",
+      "hypotheses": "All three domain restrictions and the even-order premise precede the equality in Target.lean. The source requires no additional restrictions on a or on the size of the prime.",
+      "nonvacuity": "The fixed upstream example for a=3,m=7 records order six and lifted sum 42, matching 7*6. This recorded witness satisfies the source premises.",
+      "quantifiers": "The equality is required for all positive natural-number bases and prime moduli that are coprime and have even multiplicative order, exactly the universal conditional conjecture.",
+      "scope_and_credit": "Merca posed the full identity in the 2011 paper, with Example 8 as partial evidence. TrureTuring’s result proves the full frozen claim at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. Site proof acceptance still requires its CI receipt.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f972e82cf90ee397c4b1401dfeabfd5ac7e9c3170d70a52af4118b980136b553",
+  "repository": "lean4human/L4H-20261210-102154-BD0A-MercaConjecture2LiftedResidueSumPrimeOrder",
+  "reviewer_operation": "site-review-nOoruWwGcnA8cYELFh3VF8oPI9CUuxJZDPtn4ntVQ1A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I reviewed the journal text, in particular Conjecture 2 at p. 23 and the remainder and multiplicative-order definitions on pp. 2 and 17. The immutable README and Target cover the entire conditional universal equality, including the positive coprime domain, prime modulus, even finite multiplicative order, complete lifted dividend modulo twice the modulus, inclusive bounds and right-hand product. The accepted English and Chinese fields preserve these clauses and their exact formulas match the same-version KaTeX record without warnings. Example 8 supplies a special case in the journal and TrureTuring supplies the full proof in the fixed declaration. The separately recorded Conjectures 1 and 3 and the earlier independent questions are outside this proposition.",
+  "source_digest": "4286f62abf0b84fe6824f62ab7e1cbab3c43e34f7201477512d5afee315b4327",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该恒等式求出一个乘法周期内提升余数的平均值。在猜想的假设下，式 (31) 中最接近整数函数对应的平均值恰为 $m$。"
         }
       },
+      "review": {
+        "boundary_cases": "Prime m excludes zero and one. Coprimality makes the residue nonzero and ensures finite positive order. For prime m=2 or for order one the parity condition fails, while order two and all higher even orders are included.",
+        "correspondence": {
+          "conclusion": "The finite sum over the closed interval from one to the order equals m times the order. The grouping, modulus, bounds and equality direction agree with the journal display.",
+          "correspondence": "The frozen English README is byte-identical to the corresponding decoded publication statement and assumptions. The Chinese fields preserve each condition and formula. Six anchored clauses map every substantive obligation to Target.lean.",
+          "definitions": "The least positive exponent definition is orderOf of the residue in ZMod m on the admissible domain. The remainder operation from p. 2 gives Nat.mod of the whole lifted dividend by 2*m.",
+          "hypotheses": "The natural-number binders, positivity of the base, primality of the modulus, coprimality and even multiplicative order account for every hypothesis in the conjecture. Primality implies positivity of m.",
+          "reviewer": "site-review-nOoruWwGcnA8cYELFh3VF8oPI9CUuxJZDPtn4ntVQ1A",
+          "scope": "This target is the full Conjecture 2. The other numbered conjectures and the questions on power-sum identities remain separately identifiable. Example 8 is partial evidence in the source, and the fixed TrureTuring theorem proves the full statement.",
+          "source_statement": "The frozen README restates Conjecture 2 from §4, printed p. 23, lines 1551–1557 and its definitions from pp. 2 and 17. The decoded accepted bilingual statements express the same equality."
+        },
+        "dependencies": "Target imports Mathlib.FieldTheory.Finite.Basic and opens BigOperators. The definition uses natural arithmetic, ZMod, orderOf, Even and Finset.Icc. The proof citation separately imports the fixed TrureTuring module with its full revision.",
+        "domains": "Both variables are natural numbers, with a positive and m prime. The residue base is considered in ZMod m for multiplicative order, and powers and remainders in the sum are natural numbers.",
+        "evidence": {
+          "audit_sha256": "158f4c390d62483f7e70541679e3c455ca843c40685695d484aa18314dcb214f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f972e82cf90ee397c4b1401dfeabfd5ac7e9c3170d70a52af4118b980136b553"
+        },
+        "nonvacuity": "The archived fixed module gives a=3,m=7 with order six and lifted sum 42 in examples at lines 30–44. The source gives the base m−1 special case at p. 20 for m>2.",
+        "preparer": "site-publication-5417df6f99d68e9dac253a66b3a85e803dbba721",
+        "reviewer": "site-review-nOoruWwGcnA8cYELFh3VF8oPI9CUuxJZDPtn4ntVQ1A",
+        "source_sha256": "4286f62abf0b84fe6824f62ab7e1cbab3c43e34f7201477512d5afee315b4327",
+        "target_digest": "276759bba7d7880a62c476341aa3ea2e3c32582bd3a7827b7346d95a96a57b7c"
+      },
       "source": {
         "authors": [
           "Mircea Merca"
@@ -34,7 +58,7 @@
         "revision": "5417df6f99d68e9dac253a66b3a85e803dbba721",
         "sha256": "4286f62abf0b84fe6824f62ab7e1cbab3c43e34f7201477512d5afee315b4327"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "276759bba7d7880a62c476341aa3ea2e3c32582bd3a7827b7346d95a96a57b7c"
     }
   }

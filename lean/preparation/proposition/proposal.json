@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a$ and $m$ be coprime positive integers with $m$ prime.",
+      "id": "domain-prime-coprime",
+      "lean_fragment": "∀ a m : ℕ, 0 < a → m.Prime → Nat.Coprime a m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d=\\operatorname{ord}_m(a)$ be the least positive integer $t$ for which $a^t\\equiv1\\pmod m$.",
+      "id": "multiplicative-order",
+      "lean_fragment": "orderOf (a : ZMod m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $d$ is even, prove that",
+      "id": "even-order",
+      "lean_fragment": "Even (orderOf (a : ZMod m)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each summand is the least nonnegative remainder of $2a^i+m$ upon division by $2m$.",
+      "id": "lifted-remainder",
+      "lean_fragment": "(2 * a ^ i + m) % (2 * m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index runs through one full period, with both $1$ and $d$ included.",
+      "id": "complete-period",
+      "lean_fragment": "∑ i ∈ Finset.Icc 1 (orderOf (a : ZMod m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{i=1}^{d}\\bigl((2a^i+m)\\bmod(2m)\\bigr)=m d.\n$$",
+      "id": "conjectured-identity",
+      "lean_fragment": "(∑ i ∈ Finset.Icc 1 (orderOf (a : ZMod m)), (2 * a ^ i + m) % (2 * m)) =\n        m * orderOf (a : ZMod m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5417df6f99d68e9dac253a66b3a85e803dbba721",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the complete prime-modulus equality for every coprime positive base with even order, using natural-number remainders and the inclusive cycle. The fixed TrureTuring result supplies the positive proof direction after unfolding its lifted sum.",
+      "credit": "Mircea Merca proposed Conjecture 2 in the Journal of Integer Sequences, volume 14 (2011), Article 11.9.1, §4, p. 23. Example 8 gives the order-two case. The complete formal proof is credited to TrureTuring at the fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "In §3.2, Merca uses arithmetic means of residues to study sums of integer-valued functions. For the round function, equation (31) leads to the lifted residues modulo twice the modulus. Conjecture 2 asks for their exact mean m over a full even multiplicative cycle when the modulus is prime.",
+      "statement": "Let $a$ and $m$ be coprime positive integers with $m$ prime. Let $d=\\operatorname{ord}_m(a)$ be the least positive integer $t$ for which $a^t\\equiv1\\pmod m$. If $d$ is even, prove that\n\n$$\n\\sum_{i=1}^{d}\\bigl((2a^i+m)\\bmod(2m)\\bigr)=m d.\n$$",
+      "title": "Merca’s Conjecture 2 on Lifted Residue Sums Modulo Twice a Prime"
+    },
+    "zh": {
+      "contribution": "冻结目标采用自然数余数、模 m 剩余类的乘法阶及含两端点的有限求和，完整刻画互素正整数底数与素数模数满足偶数阶时的恒等式。固定 TrureTuring 声明展开提升余数和定义即可对应目标的证明方向。",
+      "credit": "Mircea Merca 于 2011 年在 Journal of Integer Sequences 第 14 卷文章 11.9.1 第 4 节印刷第 23 页提出猜想 2。原文例 8 给出阶为二的情形。完整形式化证明归于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "Merca 在第 3.2 节通过余数的算术平均值研究整数值函数的求和。式 (31) 对最接近整数函数使用模两倍模数的提升余数。猜想 2 要求确定素数模数下偶数乘法阶完整周期的平均值恰为 m。",
+      "statement": "设 $a,m$ 为互素正整数，且 $m$ 为素数。令 $d=\\operatorname{ord}_m(a)$ 为满足 $a^t\\equiv1\\pmod m$ 的最小正整数 $t$。若 $d$ 为偶数，证明\n\n$$\n\\sum_{i=1}^{d}\\bigl((2a^i+m)\\bmod(2m)\\bigr)=m d.\n$$",
+      "title": "Merca 猜想 2：模两倍素数的提升余数和"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102154-BD0A-MercaConjecture2LiftedResidueSumPrimeOrder",
+  "review_scope": {
+    "boundary_cases": "Prime m excludes zero and one. Coprimality makes the residue nonzero and ensures finite positive order. For prime m=2 or for order one the parity condition fails, while order two and all higher even orders are included.",
+    "correspondence": {
+      "conclusion": "The finite sum over the closed interval from one to the order equals m times the order. The grouping, modulus, bounds and equality direction agree with the journal display.",
+      "correspondence": "The frozen English README is byte-identical to the corresponding decoded publication statement and assumptions. The Chinese fields preserve each condition and formula. Six anchored clauses map every substantive obligation to Target.lean.",
+      "definitions": "The least positive exponent definition is orderOf of the residue in ZMod m on the admissible domain. The remainder operation from p. 2 gives Nat.mod of the whole lifted dividend by 2*m.",
+      "hypotheses": "The natural-number binders, positivity of the base, primality of the modulus, coprimality and even multiplicative order account for every hypothesis in the conjecture. Primality implies positivity of m.",
+      "reviewer": "site-review-nOoruWwGcnA8cYELFh3VF8oPI9CUuxJZDPtn4ntVQ1A",
+      "scope": "This target is the full Conjecture 2. The other numbered conjectures and the questions on power-sum identities remain separately identifiable. Example 8 is partial evidence in the source, and the fixed TrureTuring theorem proves the full statement.",
+      "source_statement": "The frozen README restates Conjecture 2 from §4, printed p. 23, lines 1551–1557 and its definitions from pp. 2 and 17. The decoded accepted bilingual statements express the same equality."
+    },
+    "dependencies": "Target imports Mathlib.FieldTheory.Finite.Basic and opens BigOperators. The definition uses natural arithmetic, ZMod, orderOf, Even and Finset.Icc. The proof citation separately imports the fixed TrureTuring module with its full revision.",
+    "domains": "Both variables are natural numbers, with a positive and m prime. The residue base is considered in ZMod m for multiplicative order, and powers and remainders in the sum are natural numbers.",
+    "nonvacuity": "The archived fixed module gives a=3,m=7 with order six and lifted sum 42 in examples at lines 30–44. The source gives the base m−1 special case at p. 20 for m>2.",
+    "preparer": "site-publication-5417df6f99d68e9dac253a66b3a85e803dbba721",
+    "reviewer": "site-review-nOoruWwGcnA8cYELFh3VF8oPI9CUuxJZDPtn4ntVQ1A",
+    "source_sha256": "4286f62abf0b84fe6824f62ab7e1cbab3c43e34f7201477512d5afee315b4327",
+    "target_digest": "276759bba7d7880a62c476341aa3ea2e3c32582bd3a7827b7346d95a96a57b7c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mircea Merca"
+    ],
+    "locator": "§4, printed p. 23, Conjecture 2, following the discussion of the round-function mean in (31).",
+    "path": "README.md",
+    "prior_credit": "Mircea Merca posed the identity as Conjecture 2 in 2011. Example 8 computes the terms for the base congruent to −1. The fixed TrureTuring theorem proves the full prime-modulus conjecture for all coprime positive bases of even order.",
+    "revision": "5417df6f99d68e9dac253a66b3a85e803dbba721",
+    "sha256": "4286f62abf0b84fe6824f62ab7e1cbab3c43e34f7201477512d5afee315b4327"
+  },
+  "source_digest": "4286f62abf0b84fe6824f62ab7e1cbab3c43e34f7201477512d5afee315b4327",
+  "sources": {
+    "README.md": {
+      "sha256": "4286f62abf0b84fe6824f62ab7e1cbab3c43e34f7201477512d5afee315b4327"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.Finite.Basic\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ a m : ℕ, 0 < a → m.Prime → Nat.Coprime a m →\n    Even (orderOf (a : ZMod m)) →\n      (∑ i ∈ Finset.Icc 1 (orderOf (a : ZMod m)), (2 * a ^ i + m) % (2 * m)) =\n        m * orderOf (a : ZMod m)\n",
+    "state": "preparing",
+    "target_digest": "276759bba7d7880a62c476341aa3ea2e3c32582bd3a7827b7346d95a96a57b7c"
+  },
+  "target_id": "proposition"
+}
